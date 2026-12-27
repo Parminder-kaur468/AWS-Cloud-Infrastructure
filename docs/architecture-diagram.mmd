@@ -1,0 +1,11 @@
+flowchart TB
+  USER["Engineer / Admin"] --> IAM["IAM identity and least-privilege policies"]
+  IAM --> VPC["AWS VPC"]
+  VPC --> PUB["Public subnet"]
+  VPC --> PRIV["Private subnet"]
+  PUB --> ALB["Internet-facing load balancer"]
+  ALB --> APP["Application compute · EC2"]
+  PRIV --> DATA["Private data tier"]
+  APP --> S3["S3 object storage"]
+  APP --> CW["CloudWatch logs and metrics"]
+  S3 --> ENC["Encryption and lifecycle policy"]
